@@ -6,12 +6,15 @@ aside,article,dialog{background:#0e1722;border:1px solid var(--b);border-radius:
 @media(max-width:1050px){main{grid-template-columns:234px 1fr}.bar{gap:5px;padding:5px}header small,footer span{display:none}}
 @media(max-width:880px){main{display:block;height:auto}aside{margin-bottom:10px}#list{flex:auto;height:140px}section{grid-template-columns:1fr;grid-template-rows:repeat(4,400px)}header{padding:8px;font-size:12px}footer{height:auto;padding:10px}}
 #opacity{flex:1;max-width:160px;min-width:24px;width:35px}#pct{min-width:30px}#brain{background:radial-gradient(ellipse,#122338,#040911 78%)}@media(max-width:1070px){#views article:first-child .bar{gap:4px;padding:5px}#views article:first-child button{padding:4px 5px}}
+.modes{padding-top:0;gap:5px}.modes button{flex:1}#cutTools{background:#101e2c}#cutTools .bar{gap:5px}#depthControl{flex:1;width:42px;min-width:28px;padding:0}#level{margin:0;min-width:64px}#cutNote{font:12px system-ui;color:#b7c9df;padding:0 10px 5px;text-align:center}#views article:first-child figure{min-height:115px}#cutTools[hidden]{display:none}
+@media(min-width:881px){main:has(#cutTools:not([hidden])){min-height:800px}}
+@media(max-width:880px){section:has(#cutTools:not([hidden])){grid-template-rows:510px repeat(3,400px)}}
 </style>
 <header><svg width="34" height="34" viewBox="0 0 36 36" stroke="#64e4ce" fill="none" stroke-width="1.6"><circle cx="18" cy="18" r="13"/><ellipse cx="18" cy="18" rx="6" ry="13" transform="rotate(35 18 18)"/><path d="M0 18H36M18 0V36"/></svg><strong>DBS <b>Atlas</b></strong><small>Functional neurosurgery · MNI152  /  T1  /  1 mm</small><button class=push id=reset>Reset</button><button onclick="el('about').showModal()">Sources &amp; limits</button></header>
 <main><aside><label for=q>24 study landmarks</label><input id=q type=search placeholder="Find a target or condition"><select id=group aria-label="Filter by condition"><option value="">All conditions</option></select><div id=list></div><nav><button id=L>Left</button><button id=R>Right</button></nav><div id=info></div><button id=jump>Centre on target</button></aside>
-<section id=views><article><div class=bar><strong>3D brain</strong><select class=push id=cut aria-label="Cut plane"><option>Whole</option><option>Axial</option><option>Coronal</option><option>Sagittal</option></select><button id=home>Home</button><button id=base>Base</button><button class=expand aria-label="Expand 3D">⛶</button></div><figure><canvas id=brain></canvas><div id=loading>Reconstructing MRI…</div></figure><div class=bar><small>Opacity</small><input id=opacity aria-label="Brain opacity" type=range min=0 max=100 value=32><output id=pct style="margin:0">32%</output><button id=reveal title="Switch between a translucent and solid brain">Solid</button><button class=push id=all>All points</button><button id=minus>−</button><button id=plus>+</button></div></article></section></main>
+<section id=views><article><div class=bar><strong>3D brain</strong><select hidden id=cut aria-label="Cut plane"><option>Whole</option><option>Axial</option><option>Coronal</option><option>Sagittal</option></select><button class=push id=home>Home</button><button id=base>Base</button><button class=expand aria-label="Expand 3D">⛶</button></div><div class="bar modes"><small>Cut</small><button id=mode0>Whole</button><button id=mode1>Axial</button><button id=mode3>Sagittal</button><button id=mode2>Coronal</button></div><figure><canvas id=brain></canvas><div id=loading>Reconstructing MRI…</div></figure><div id=cutTools hidden><div class=bar><output id=level></output><input type=range step=1 id=depthControl aria-label="3D cut position"><button id=flip>Flip side</button><button id=align>At target</button></div><div id=cutNote></div></div><div class=bar><small>Opacity</small><input id=opacity aria-label="Brain opacity" type=range min=0 max=100 value=32><output id=pct style="margin:0">32%</output><button id=reveal title="Switch between a translucent and solid brain">Solid</button><button class=push id=all>All points</button><button id=minus>−</button><button id=plus>+</button></div></article></section></main>
 <footer><b>Teaching only</b> · No surgical planning or lesion guidance <span class=push>Drag to rotate  ·  Click MRI to explore  ·  Scroll to step through slices</span><button class=push id=orient>Radiological</button></footer>
-<dialog id=about><button style="float:right" onclick="this.parentNode.close()">Close</button><h2>Reading this atlas</h2><p>Choose a landmark and side. Gold rings identify the selected study point on its nearest slice. Teal lines track the cursor. The gold sphere marks the study coordinate. Its size is exaggerated for visibility and has no anatomical or therapeutic meaning. In Whole view, the slider controls the transparency of the near and far brain surfaces. Solid hides internal markers. Reveal restores transparency. Rotate to appreciate depth. Cut views show the selected marker as a reference overlay, even if the slice has moved away from it. Use the plane selector to expose a section at the cursor. Base shows the inferior surface. Select All points to show other landmarks for the current side in teal, then click one to select it. Drag the brain to rotate, scroll to zoom. MRI zoom is shared and centres on the cursor. Radiological orientation places patient right on screen left in axial and coronal views.</p>
+<dialog id=about><button style="float:right" onclick="this.parentNode.close()">Close</button><h2>Reading this atlas</h2><p>Choose a landmark and side. Gold rings identify the selected study point on its nearest slice. Teal lines track the cursor. The gold sphere marks the study coordinate. Its size is exaggerated for visibility and has no anatomical or therapeutic meaning. In Whole view, the slider controls the transparency of the near and far brain surfaces. Solid hides internal markers. Reveal restores transparency. Rotate to appreciate depth. Select Axial, Sagittal or Coronal to cut at the cursor. Slide the cut in 1 mm steps, or use Flip side to remove the opposite side. At target returns to the landmark. Only landmarks on the nearest slice appear on its exposed face. The opacity slider affects the outer surface and leaves the MRI section visible. Home faces the cut again. Whole restores the uncut model. Base shows the inferior surface. Select All points to show other landmarks for the current side in teal, then click one to select it. Drag the brain to rotate, scroll to zoom. MRI zoom is shared and centres on the cursor. Radiological orientation places patient right on screen left in axial and coronal views.</p>
 <h2>Scope and uncertainty</h2><p>Selected DBS regions include research applications. Each entry links to its coordinate source. Points represent different study measures and do not outline nuclei, stimulation fields or lesion volumes. The opposite side is mirrored where indicated. Published MNI coordinates are displayed directly on a symmetric template without study-specific nonlinear registration. Template differences, averaging and rounding can shift landmarks by several millimetres. Small structures may be indistinct on T1. No patient-specific inference, efficacy ranking or clinical validation.</p>
 <h2>Image provenance</h2><p><a href="https://www.mcgill.ca/bic/icbm152-152-nonlinear-atlases-version-2009" target="_blank">ICBM 152 nonlinear symmetric 2009a</a> · Fonov et al. · <a href="https://github.com/nilearn/nilearn/blob/main/nilearn/datasets/data/mni_icbm152_t1_tal_nlin_sym_09a_converted.nii.gz" target="_blank">Nilearn conversion</a>. Brain-masked group T1, 197 × 233 × 189 voxels. The threshold surface includes brainstem and cerebellum. No skull, skin or separate brainstem segmentation. Coordinates in MNI RAS millimetres, nearest voxel for slices.</p><small>Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. <a href="https://www.mcgill.ca/bic/icbm152-152-nonlinear-atlases-version-2009">Licence and disclaimer</a></small></dialog>
 <script>
@@ -94,12 +97,24 @@ let len=Math.hypot(nx,ny,nz)||1;st.push(x-98,y-134,z-72,nx/len,ny/len,nz/len)
 }surface=new Float32Array(st)
 }
 let slices=[];
-let cache;
+let cache,removed=1;
+function syncCut(ci,k,facing){
+el('cutTools').hidden=k<0;
+for(let i=0;i<4;i++)el('mode'+i).className=i===ci+1?'on':'';
+if(k<0)return;
+let r=el('depthControl');r.min=-O[k];r.max=D[k]-1-O[k];r.value=pos[k];
+el('level').textContent='XYZ'[k]+' '+pos[k]+' mm';
+let side=[['Left','Right'],['Posterior','Anterior'],['Inferior','Superior']][k][removed>0?1:0],delta=pos[k]-Math.round(target[k]);
+el('cutNote').textContent=side+' removed · '+(facing<=0?'Home to see cut face':delta?Math.abs(delta)+' mm from target slice':data[idx][0]+' on slice');
+}
+
 function render(){
 if(!v)return;
-let [t,w,h]=setup(brain),A=Math.cos(yaw),B=Math.sin(yaw),C=Math.cos(pitch),E=Math.sin(pitch),S=2.78,sc=Math.min(w,h*1.18)/N*scale,ci=el('cut').selectedIndex-1,k=ci<0?-1:planes[ci][2],sign=Math.sign([B*C,-A*C,E][k])||1;
+let A=Math.cos(yaw),B=Math.sin(yaw),C=Math.cos(pitch),E=Math.sin(pitch),S=2.78,ci=el('cut').selectedIndex-1,k=ci<0?-1:planes[ci][2],sign=removed,facing=k<0?1:sign*[B*C,-A*C,E][k];
+syncCut(ci,k,facing);
+let [t,w,h]=setup(brain),sc=Math.min(w,h*1.18)/N*scale,onSlice=k>=0&&facing>0&&Math.round(target[k])===pos[k];
 function project([x,y,z]){y+=18;z-=7;return [w/2+sc*S*(x*A+y*B),h/2+sc*S*((x*B-y*A)*E-z*C)]}
-let key=[yaw,pitch,k,k<0?0:pos[k]].join('/');
+let key=[yaw,pitch,k,sign,k<0?0:pos[k]].join('/');
 let ctx=off.getContext('2d'),im=ctx.createImageData(N,N),pix=im.data,p=surface;
 let opacity=Number(el('opacity').value)/100,rebuild=key!==cache?.key;
 if(rebuild)cache={key,depth:new Float32Array(N*N).fill(-500),far:new Float32Array(N*N).fill(500),rear:new Uint8Array(N*N),rim:new Uint8Array(N*N)};
@@ -124,7 +139,7 @@ let balls=[];
 function addBall(q,i){
 let [u,r]=project(q),z=(q[0]*B-(q[1]+18)*A)*C+(q[2]-7)*E;
 balls.push({u:300+(u-w/2)/sc,r:300+(r-h/2)/sc,z,i});
-if(i!==idx&&(opacity<1||k>=0))marks.push([u,r,i])
+if(i!==idx&&(k<0?opacity<1:facing>0&&Math.round(q[k])===pos[k]))marks.push([u,r,i])
 }
 if(all)data.forEach((d,i)=>{if(i!==idx)addBall(point(d),i)});
 addBall(target,idx);
@@ -149,10 +164,10 @@ for(let h=0;h<3;h++)pix[b+h]=(front*pix[b+h]+marker*overlay[b+h]+back*rear[a]*(.
 pix[b+3]=255*alpha
 }
 ctx.putImageData(im,0,0);t.drawImage(off,(w-N*sc)/2,(h-N*sc)/2,N*sc,N*sc);
-if(k>=0){let [a,b]=planes[ci],org=pos.slice();org[a]=-O[a]-.5;org[b]=-O[b]-.5;let [x,y]=project(org);org[a]++;let [u,r]=project(org);org[a]--;org[b]++;let [m,n]=project(org);t.save();t.transform(u-x,r-y,m-x,n-y,x,y);t.globalAlpha=opacity;t.drawImage(slices[ci],0,0);t.restore()}
-if(k>=0){for(let [u,r] of marks)ring(t,u,r,3.5,teal);ring(t,x,y,7,gold);t.fillStyle=gold;t.beginPath();t.arc(x,y,2.6,0,7);t.fill()}
-if(pos.some((n,i)=>n!=Math.round(target[i])))ring(t,cx,cy,5,teal);
-if(k>=0||opacity<1){
+if(k>=0&&facing>0){let [a,b]=planes[ci],org=pos.slice();org[a]=-O[a]-.5;org[b]=-O[b]-.5;let [x,y]=project(org);org[a]++;let [u,r]=project(org);org[a]--;org[b]++;let [m,n]=project(org);t.save();t.transform(u-x,r-y,m-x,n-y,x,y);t.globalAlpha=1;t.drawImage(slices[ci],0,0);t.restore()}
+if(k>=0){for(let [u,r] of marks)ring(t,u,r,3.5,teal)}if(onSlice){ring(t,x,y,7,gold);t.fillStyle=gold;t.beginPath();t.arc(x,y,2.6,0,7);t.fill()}
+if(facing>0&&pos.some((n,i)=>n!=Math.round(target[i])))ring(t,cx,cy,5,teal);
+if(onSlice||(k<0&&opacity<1)){
 let dx=x>w/2?-1:1,X=x+dx*60,Y=y<50?y+37:y-37;t.strokeStyle=gold;t.lineWidth=1;t.beginPath();t.moveTo(x+dx*9,y+(Y>y?6:-6));t.lineTo(X,Y);t.stroke();t.fillStyle='#0a1422';t.fillRect(X-31,Y-11,62,22);t.fillStyle=gold;t.fillText(data[idx][0],X,Y+4)}
 for(let [i,l] of ['R','A','S'].entries()){let p=[0,-18,7];p[i]+=23/(S*sc);let [u,r]=project(p);u+=40-w/2;r+=h/2-36;t.strokeStyle='#8296ac';t.beginPath();t.moveTo(40,h-36);t.lineTo(u,r);t.stroke();t.fillStyle=teal;t.fillText(l,u,r+4)}
 }
@@ -169,9 +184,16 @@ el('all').onclick=()=>{all=!all;if(all&&+el('opacity').value>60)el('opacity').va
 let lastOpacity=32;
 el('opacity').oninput=()=>{if(+el('opacity').value<95&&+el('opacity').value>0)lastOpacity=+el('opacity').value;render()};
 el('reveal').onclick=()=>{el('opacity').value=+el('opacity').value===100?Math.min(40,lastOpacity):100;render()};
-function view(){let i=el('cut').selectedIndex;[yaw,pitch]=[[.66,.28],[.22,1.08],[.28,.15],[left?-1.27:1.27,.18]][i];scale=1;render()}
+function view(){let i=el('cut').selectedIndex;[yaw,pitch]=[[.66,.28],[.22,removed*1.08],[removed<0?.28:Math.PI+.28,.15],[removed*1.27,.18]][i];scale=1;render()}
 el('base').onclick=()=>{el('cut').selectedIndex=0;yaw=3.35;pitch=-.96;scale=1;render()};
-el('cut').onchange=el('home').onclick=view;
+el('home').onclick=view;
+for(let i=0;i<4;i++)el('mode'+i).onclick=()=>{
+el('cut').selectedIndex=i;removed=i===2?-1:i===3&&left?-1:1;view()
+};
+el('flip').onclick=()=>{removed*=-1;view()};
+el('align').onclick=()=>{choose(idx);view()};
+el('depthControl').oninput=e=>{let ci=el('cut').selectedIndex-1;if(ci>=0){pos[planes[ci][2]]=Number(e.target.value);draw()}};
+
 el('orient').onclick=()=>{radio=!radio;el('orient').textContent=radio?'Radiological':'Neurological';draw()};
 document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{b.closest('article').classList.toggle('big');draw()});
 onkeydown=e=>{if(e.key=='Escape'){document.querySelector('.big')?.classList.remove('big');draw()}};
