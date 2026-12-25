@@ -72,7 +72,7 @@ function slice(i){
 let [a,b,k]=planes[i],c=el('c'+i),[t,w,h]=setup(c),f=a==0&&radio?-1:1,W=D[a],H=D[b],buf=document.createElement('canvas');buf.width=W;buf.height=H;
 let u=buf.getContext('2d'),im=u.createImageData(W,H),j=0;
 for(let y=0;y<H;y++)for(let x=0;x<W;x++){let n=v[(pos[k]+O[k])*stride[k]+x*stride[a]+y*stride[b]],g=(n-55)*1.32;im.data[j++]=g;im.data[j++]=g;im.data[j++]=g;im.data[j++]=n?255:0}
-u.putImageData(im,0);
+u.putImageData(im,0,0);
 let s=Math.min((w-26)/(W-24),(h-22)/(H-30))*zoom,X=w/2-f*s*(zoom>1?pos[a]:[0,-18,7][a]),Y=h/2+s*(zoom>1?pos[b]:[0,-18,7][b]);
 c.inv=[X,Y,s,f];t.save();t.translate(X,Y);t.scale(s*f,-s);t.imageSmoothingQuality='high';t.drawImage(buf,-O[a]-.5,-O[b]-.5);t.restore();
 let x=X+pos[a]*s*f,y=Y-pos[b]*s;
